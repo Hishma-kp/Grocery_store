@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">Add New Products</h3>
+            <!--                    <p class="card-description"> Basic form elements </p>-->
+            <form class="forms-sample" method="post" action="{% url 'update_product' p_id=data.id %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-group">
+                        <label for="exampleSelectGender">Category</label>
+                        <select class="form-control" id="exampleSelectGender" name="cname">
+                            <option>{{data.categoryname}}</option>
+                          <option>Select Category</option>
+                            {% for i in categories %}
+                          <option>{{i.name}}</option>
+                            {% endfor %}
+                        </select>
+                      </div>
+
+                <div class="form-group">
+                    <label for="exampleInputName1">Product Name</label>
+                    <input type="text" class="form-control" id="exampleInputName1" placeholder="Product Name" name="pname" value="{{data.productname}}">
+                </div>
+
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="text" class="form-control" placeholder="Price" name="price" value="{{data.price}}">
+                </div>
+
+                <div class="form-group">
+                    <label>File upload</label>
+                    <img src="{{data.upload_image.url}}" width="120px" height="100px" class="mb-3">
+                    <input type="file" class="form-control file-upload-info" placeholder="Upload Image" name="image">
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleTextarea1">Description</label>
+                    <textarea class="form-control" id="exampleTextarea1" rows="4" placeholder="Description" name="description">{{data.description}}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary mr-2">Update</button>
+                <button class="btn btn-dark">Cancel</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}
